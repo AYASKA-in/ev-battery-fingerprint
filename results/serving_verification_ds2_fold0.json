@@ -1,0 +1,20 @@
+{
+ "fold": 0,
+ "test_vehicles": 16,
+ "offline_RMSE_R": 0.9460669270957665,
+ "offline_RMSE_rule": 0.9460669270957665,
+ "m_star_km": 88716.4608,
+ "rule_active_share": 0.0,
+ "replay_vehicles": [
+  486,
+  398,
+  302
+ ],
+ "replay_snippets": 9248,
+ "labelled_rows_checked": 7847,
+ "max_feature_diff": 0.0,
+ "max_prediction_diff_Ah": 7.105427357601002e-15,
+ "latency_ms_median": 9.457755499994391,
+ "latency_ms_p99": 19.830193919997352,
+ "state_per_vehicle": "300 x 8 floats + anchor (8) + <= one 5,000 km window of estimates"
+}

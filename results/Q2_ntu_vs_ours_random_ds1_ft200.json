@@ -1,0 +1,28 @@
+{
+ "ntu_folds": [
+  0
+ ],
+ "n_rows": 69949,
+ "n_vehicles": 100,
+ "NTU": {
+  "rmse": 1.7340507820702373,
+  "fold": {
+   "0": 1.7340507820702373
+  },
+  "bias": 0.00680170462765728
+ },
+ "gbdt_random": {
+  "rows_matched": 69949,
+  "rmse": 1.082170386737029,
+  "rmse_NTU_same_rows": 1.7340507820702373,
+  "share_vehicles_better_than_NTU": 0.96,
+  "wilcoxon_p": 2.964263914228315e-17
+ },
+ "lstm_random": {
+  "rows_matched": 69949,
+  "rmse": 1.0639902439044668,
+  "rmse_NTU_same_rows": 1.7340507820702373,
+  "share_vehicles_better_than_NTU": 0.92,
+  "wilcoxon_p": 1.3051821803023527e-15
+ }
+}

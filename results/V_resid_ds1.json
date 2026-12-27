@@ -1,0 +1,49 @@
+{
+ "mode": "resid",
+ "seed": 0,
+ "summary": {
+  "train": [
+   0.5024,
+   0.0373
+  ],
+  "val": [
+   0.9363,
+   0.0819
+  ],
+  "test": [
+   0.9099,
+   0.0331
+  ],
+  "iters": [
+   312.6,
+   112.3826
+  ]
+ },
+ "spearman_snippet": {
+  "tmax_mean": 0.0214,
+  "soc_start": 0.0036,
+  "dsoc": -0.001,
+  "i_abs_mean": 0.0028,
+  "v_mean": -0.0093,
+  "duration": NaN,
+  "mileage": 0.0578
+ },
+ "spearman_event": {
+  "tmax_mean": -0.004,
+  "soc_start": 0.0301,
+  "dsoc": -0.0606,
+  "i_abs_mean": -0.0171,
+  "v_mean": -0.0118,
+  "duration": NaN,
+  "mileage": 0.0682
+ },
+ "spearman_within_vehicle": {
+  "tmax_mean": -0.0141,
+  "soc_start": 0.006,
+  "dsoc": 0.005,
+  "i_abs_mean": 0.012,
+  "v_mean": -0.0033,
+  "duration": NaN,
+  "mileage": 0.0315
+ }
+}

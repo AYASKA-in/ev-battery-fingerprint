@@ -1,0 +1,12 @@
+{
+ "oof": "results/oof/K_A2b_cross_ds2to1_oof.csv.gz",
+ "pseudo_late_bias_per_fold": {
+  "0": 0.26692539494928574
+ },
+ "R": 1.5565794789524756,
+ "A2b": 1.2585446506064872,
+ "train_estimated_shift": 1.4115736810830988,
+ "bias_R": 0.8478210912333187,
+ "bias_A2b": 0.3647343507755428,
+ "bias_shift": 0.6439558200833173
+}

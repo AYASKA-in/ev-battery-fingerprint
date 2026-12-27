@@ -1,0 +1,43 @@
+{
+ "ntu_folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "n_rows": 349741,
+ "n_vehicles": 100,
+ "NTU": {
+  "rmse": 1.7820396994466838,
+  "fold": {
+   "0": 1.5496682653448577,
+   "1": 1.8639697712764753,
+   "2": 1.8053366092940883,
+   "3": 1.847131428255819,
+   "4": 1.825242316881899
+  },
+  "bias": 0.21157173143840724
+ },
+ "ours_gbdt_fingerprint": {
+  "rows_matched": 349741,
+  "rmse": 0.8908442209061973,
+  "rmse_NTU_same_rows": 1.7820396994466838,
+  "share_vehicles_better_than_NTU": 0.95,
+  "wilcoxon_p": 1.082004916926409e-17
+ },
+ "ours_gbdt_nofp": {
+  "rows_matched": 349741,
+  "rmse": 1.0337432491312337,
+  "rmse_NTU_same_rows": 1.7820396994466838,
+  "share_vehicles_better_than_NTU": 0.91,
+  "wilcoxon_p": 1.0732910429952938e-15
+ },
+ "lstm": {
+  "rows_matched": 349741,
+  "rmse": 1.0556314740369708,
+  "rmse_NTU_same_rows": 1.7820396994466838,
+  "share_vehicles_better_than_NTU": 0.9,
+  "wilcoxon_p": 6.81828860689298e-15
+ }
+}
