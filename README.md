@@ -1,6 +1,6 @@
 # EV battery capacity estimation for unseen vehicles
 
-Code for the paper *Estimating the Battery Capacity of Unseen Electric Vehicles from Real Fleet Data: a Label-Free Vehicle Fingerprint and a One-Sided Ageing Rule* (R. Moningi, A. K. Tripathy, G. M. Kamatham, Vellore Institute of Technology).
+Code for the paper *Estimating the Battery Capacity of Unseen Electric Vehicles from Real Fleet Data: a Label-Free Vehicle Fingerprint and a One-Sided Ageing Rule* (R. Moningi, A. K. Tripathy, Y. Pal, Vellore Institute of Technology).
 
 The method has two parts:
 
