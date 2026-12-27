@@ -49,3 +49,7 @@ Python 3.12. See `requirements.txt`. Sequence models use PyTorch with CUDA if av
 ## Citation
 
 If you use this code, please cite the paper (citation to be added on publication).
+
+## Licence
+
+The code is released under the MIT licence (see `LICENSE`). The datasets keep their own licences: EVBattery is CC BY-NC-SA 4.0 (non-commercial), and the Deng et al. data are MIT.
