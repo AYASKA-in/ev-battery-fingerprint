@@ -100,9 +100,8 @@ The rule has no tuned parameters.
 │   ├── exp13_debias.py, b_pd.py, b_pd2.py, b_smooth_control.py  label-bias model and partial dependence
 │   ├── d2_build.py, d2_eval.py independent 20-vehicle fleet (build + evaluation)
 │   ├── ntu_prepare.py, ntu_fold.py, ntu_summary.py   comparison with Arunan et al. under our protocol
-│   ├── exp06_latent.py, exp07_validate.py, exp08_batteryprint.py, physics_ic.py, oneshot_calib.py
+│   └── exp06_latent.py, exp07_validate.py, exp08_batteryprint.py, physics_ic.py, oneshot_calib.py
 │   │                           negative-result experiments (latent targets, learned fingerprint, IC features, one-shot calibration)
-│   └── context_feats.py ...
 ├── serve/                streaming service
 │   ├── soh_model.py            Bundle + FleetEstimator (per-vehicle state, R, X, rule, fused estimate, flag)
 │   ├── app.py                  FastAPI app
