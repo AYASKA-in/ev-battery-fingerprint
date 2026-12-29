@@ -78,4 +78,4 @@ def band(y,h,title,items,c,fc):
         ax.text(x0+j*wd+wd/2,y+h/2,t,ha="center",va="center",fontsize=5.5,color=TXT,linespacing=1.3,zorder=2)
 band(8.4,7.4,"Evaluation\nprotocol",["unseen vehicles\nvehicle-disjoint 5-fold","later life\ntrain < P60, test ≥ P60","cross-manufacturer\nds1 ↔ ds2","external fleet\n20 vehicles","vehicle-level\nWilcoxon + bootstrap","rule frozen\nseeds 1–4 confirm"],K,"#f3f4f6")
 band(0.4,7.4,"Controls &\ndeployment",["permuted fingerprint\n(leakage control)","monotone, shift and\ncombination baselines","published method\nsame test vehicles","streaming state\n300 × 8 + anchor","replay: zero\ntraining/serving skew","9.5 ms median\nper snippet"],G,"#e9f8f3")
-fig.savefig("figs/fig_pipeline.pdf"); fig.savefig("figs/fig_pipeline.png",dpi=220)
+fig.savefig("analysis/fig_pipeline.pdf"); fig.savefig("analysis/fig_pipeline.png",dpi=220)
