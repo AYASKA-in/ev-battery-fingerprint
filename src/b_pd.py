@@ -2,7 +2,7 @@
 import sys, numpy as np, pandas as pd
 sys.argv = [sys.argv[0], sys.argv[1], sys.argv[2], "/tmp/x", "vehicle5", "0"]
 src = sys.argv[1]
-exec(open("/home/claude/code/exp13_debias.py").read().split("def fit(")[0])
+exec(open("src/exp13_debias.py").read().split("def fit(")[0])
 bfun, sdb, sdn = backfit(E.index.values)
 print("sd bias", round(sdb, 3), "sd residual noise", round(sdn, 3))
 for z in Z:

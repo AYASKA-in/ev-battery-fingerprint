@@ -32,15 +32,15 @@ card(c1,27.5,w1,11.0,"Per-vehicle stream","ordered by mileage;\nlabelled + unlab
 card(c1,17.5,w1,8.0,"Labels $y$ (Ah)","train $R$ and $X$\n(training folds)",K)
 # 2
 card(c2,45.5,w2,14.0,"Snippet features  $\\mathbf{x}$","20 statistics: Ah, Ah/SOC,\n$\\Delta V$/Ah, voltages, cell spread,\ntemperature, current, SOC",B)
-card(c2,30.5,w2,13.0,"Fingerprint  $\\mathbf{f}_{i,k}$   (Eq. 5)","rolling median of 8 statistics\nover the previous $W=300$ snippets",B,body_dy=1.6)
+card(c2,30.5,w2,13.0,"Fingerprint  $\\mathbf{f}_{i,k}$   (Eq. 4)","rolling median of 8 statistics\nover the previous $W=300$ snippets",B,body_dy=1.6)
 for j,t in enumerate(["label-free","causal","all snippets"]):
     xx=c2+1.6+j*6.4
     ax.add_patch(FancyBboxPatch((xx,31.6),5.8,2.3,boxstyle="round,pad=0,rounding_size=1.1",fc="#eaf2fd",ec="none",zorder=4))
     ax.text(xx+2.9,32.75,t,ha="center",va="center",fontsize=5.3,color=B,weight="bold",zorder=5)
-card(c2,17.5,w2,11.0,"Anchor & drift   (Eq. 6)","$\\mathbf{a}=\\mathbf{f}$ at the 100th snippet\n$\\mathbf{d}=\\mathbf{f}-\\mathbf{a}$",B)
+card(c2,17.5,w2,11.0,"Anchor & drift   (Eq. 5)","$\\mathbf{a}=\\mathbf{f}$ at the 100th snippet\n$\\mathbf{d}=\\mathbf{f}-\\mathbf{a}$",B)
 # 3
 card(c3,40.5,w3,19.0,"Reference  $R$","LightGBM on $(\\mathbf{x},m,\\mathbf{f})$\n63 leaves · lr 0.03 · ≤2000 trees\nearly stop on held-out vehicles\n\naccurate in range; cannot go\nbelow the lowest training label",O)
-card(c3,17.5,w3,19.5,"Extrapolating  $X$   (Eq. 7)","ridge on $(\\mathbf{a},\\mathbf{d},m)$, ±3 s.d. clip\n+ LightGBM residual\n\nlinear stage continues the\nfade trend beyond the labels",O)
+card(c3,17.5,w3,19.5,"Extrapolating  $X$   (Eq. 6)","ridge on $(\\mathbf{a},\\mathbf{d},m)$, ±3 s.d. clip\n+ LightGBM residual\n\nlinear stage continues the\nfade trend beyond the labels",O)
 ax.text(c3+w3/2,38.7,"$R$ never sees $\\mathbf{a}$, $\\mathbf{d}$",ha="center",va="center",fontsize=5.5,style="italic",color=SUB)
 # 4 rule: decision diamond
 cx,cy=c4+w4/2,47.5
@@ -58,7 +58,7 @@ ax.text(cx,26.0,"$X$ may only lower $R$\nno tuned parameters",ha="center",va="ce
 card(c4,17.5,w4,5.8,"Basis","",K,ts=5.9)
 ax.text(cx,19.2,"capacity does not recover",ha="center",va="center",fontsize=5.4,color=TXT,zorder=4)
 # 5 outputs
-outs=[("Estimate $\\hat{y}$","per snippet, Ah"),("5,000 km mean","causal, per vehicle"),("Interval $\\hat{y}\\pm h$","vehicle-level\nconformal (Eq. 9)"),("Low-capacity flag","< 85 % / 90 % nominal")]
+outs=[("Estimate $\\hat{y}$","per snippet, Ah"),("5,000 km mean","causal, per vehicle"),("Interval $\\hat{y}\\pm h$","vehicle-level\nconformal (Eq. 8)"),("Low-capacity flag","< 85 % / 90 % nominal")]
 ys=[51.5,41.5,31.0,20.5]
 for (t,b),y in zip(outs,ys): card(c5,y,w5,8.2,t,b,G,ts=6.1,bs=5.5)
 # flows
@@ -78,4 +78,4 @@ def band(y,h,title,items,c,fc):
         ax.text(x0+j*wd+wd/2,y+h/2,t,ha="center",va="center",fontsize=5.5,color=TXT,linespacing=1.3,zorder=2)
 band(8.4,7.4,"Evaluation\nprotocol",["unseen vehicles\nvehicle-disjoint 5-fold","later life\ntrain < P60, test ≥ P60","cross-manufacturer\nds1 ↔ ds2","external fleet\n20 vehicles","vehicle-level\nWilcoxon + bootstrap","rule frozen\nseeds 1–4 confirm"],K,"#f3f4f6")
 band(0.4,7.4,"Controls &\ndeployment",["permuted fingerprint\n(leakage control)","monotone, shift and\ncombination baselines","published method\nsame test vehicles","streaming state\n300 × 8 + anchor","replay: zero\ntraining/serving skew","9.5 ms median\nper snippet"],G,"#e9f8f3")
-fig.savefig("/home/claude/paper/figs/fig_pipeline.pdf"); fig.savefig("/home/claude/paper/figs/fig_pipeline.png",dpi=220)
+fig.savefig("figs/fig_pipeline.pdf"); fig.savefig("figs/fig_pipeline.png",dpi=220)

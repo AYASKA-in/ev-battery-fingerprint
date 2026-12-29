@@ -1,7 +1,7 @@
 """Extra tests for the paper: full metric table, vehicle-bootstrap CIs, rule-threshold sensitivity (all from saved OOF predictions)."""
 import json, numpy as np, pandas as pd
 from sklearn.model_selection import GroupKFold
-U = "/mnt/user-data/uploads/noval/results/oof/"; rng = np.random.default_rng(0)
+U = "results/oof/"  # out-of-fold predictions (not in the repository; available on request); rng = np.random.default_rng(0)
 def metrics(y, p, car):
     e = p - y; v = pd.DataFrame({"c": car, "e2": e ** 2}).groupby("c").e2.mean() ** .5
     return {"RMSE": np.sqrt((e ** 2).mean()), "MAE": np.abs(e).mean(), "MAPE%": 100 * np.mean(np.abs(e) / y), "bias": e.mean(),
@@ -20,7 +20,7 @@ for d in (1, 2):
     res["metrics"][f"ds{d}_vehicle5_nofp"] = metrics(M.y.values, M.nofp.values, M.car.values)
     res["metrics"][f"ds{d}_vehicle5_fp"] = metrics(M.y.values, M.fp.values, M.car.values)
     res["ci"][f"ds{d}_vehicle5_fp_minus_nofp"] = boot_diff(M.y.values, M.nofp.values, M.fp.values, M.car.values).tolist()
-    meta = pd.read_csv("/home/claude/evb/ds1c/meta.csv" if d == 1 else "/home/claude/evb/cons/ds2/meta.csv"); meta = meta[meta.capacity > 0].reset_index(drop=True)
+    meta = pd.read_csv("data/ds1/meta.csv" if d == 1 else "data/ds2/meta.csv"); meta = meta[meta.capacity > 0].reset_index(drop=True)
     for s in (1, 2, 3, 4):
         D = pd.read_csv(U + f"Jc_A2_late_s{s}_ds{d}_A2b_oof.csv.gz")
         res["metrics"][f"ds{d}_late_s{s}_R"] = metrics(D.y.values, D.pR.values, D.car.values)
@@ -38,7 +38,7 @@ K = pd.read_csv(U + "Kc_A2b_cross_ds2to1_s0_oof.csv.gz")
 res["metrics"]["cross_ds2to1_s0_R"] = metrics(K.y.values, K.pR.values, K.car.values)
 res["metrics"]["cross_ds2to1_s0_rule"] = metrics(K.y.values, K.pred.values, K.car.values)
 res["ci"]["cross_ds2to1_s0_rule_minus_R"] = boot_diff(K.y.values, K.pR.values, K.pred.values, K.car.values).tolist()
-json.dump(res, open("/home/claude/paper_metrics.json", "w"), indent=1, default=float)
+json.dump(res, open("results/paper_metrics.json", "w"), indent=1, default=float)
 for k, v in res["metrics"].items(): print(k, {a: round(float(b), 3) for a, b in v.items()})
 for k, v in res["ci"].items(): print("CI", k, np.round(v, 3))
 for k, v in res["threshold"].items(): print("THR", k, {q: (round(np.mean(x), 3), round(min(x), 3), round(max(x), 3)) for q, x in v.items()})

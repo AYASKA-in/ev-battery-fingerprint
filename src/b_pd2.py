@@ -2,7 +2,7 @@
 import sys, json, numpy as np, pandas as pd
 src, fp, outj = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.argv = [sys.argv[0], src, fp, "/tmp/x", "vehicle5", "0"]
-exec(open("/home/claude/code/exp13_debias.py").read().split("def fit(")[0])
+exec(open("src/exp13_debias.py").read().split("def fit(")[0])
 bfun, sdb, sdn = backfit(E.index.values)
 res = {"sd_bias": sdb, "sd_noise": sdn}
 for z in ("tmax", "soc_start"):
